@@ -1,6 +1,9 @@
 name: Build FriendlyWrt
 
 on:
+
+permissions:
+  contents: write
   workflow_dispatch:
   watch:
     types: started
