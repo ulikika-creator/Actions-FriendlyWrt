@@ -1,12 +1,12 @@
 name: Build FriendlyWrt
 
 on:
-
-permissions:
-  contents: write
   workflow_dispatch:
   watch:
     types: started
+
+permissions:
+  contents: write
 jobs:
   prepare_release:
     runs-on: ubuntu-22.04
