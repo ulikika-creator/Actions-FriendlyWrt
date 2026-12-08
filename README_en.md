@@ -6,6 +6,14 @@
 - IP：192.168.2.1
 - Download： https://github.com/friendlyarm/Actions-FriendlyWrt/releases
 - Document: https://wiki.friendlyelec.com/wiki/index.php/Template:FriendlyWrt21/zh
+
+### This fork's NanoPi R5C build
+
+- The GitHub Actions workflow builds OpenWrt 25.12 with the `friendlyarm_nanopi-r5c` profile for the RK3568 NanoPi R5C, without the Docker image variant.
+- The kernel and boot components come from FriendlyElec's RK3568 manifest and kernel branch; this fork does not replace them with the upstream OpenWrt kernel.
+- The FriendlyElec image builder creates a first-boot task that grows the ext4 `/opt` partition and filesystem to the end of the SD/eMMC device. The root filesystem and `userdata` partition retain their configured sizes.
+- LuCI is kept in English and Spanish. The build retains the selected networking, Samba, monitoring, SQM, SmartDNS, ttyd, adblock, USB-storage, and filesystem support while omitting unselected download, media-server, UPnP, DDNS, cellular-modem, Wi-Fi, and development extras. All kernel-module packages remain enabled to preserve the manufacturer's broad filesystem support, which limits how small the image can become.
+
 ### About the Files
 - XYZ.img.gz: SD/eMMC system image. Can be written to an SD card or eMMC to boot.
 - images-XYZ.tgz: Upgrade package. For use with the "eMMC Tools" only; cannot be written directly to an SD card to boot.
