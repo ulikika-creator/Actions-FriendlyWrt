@@ -7,12 +7,12 @@ on:
 jobs:
   prepare_release:
     runs-on: ubuntu-22.04
-    if: github.event.repository.owner.id == github.event.sender.id
+    if: github.repository == 'ulikika-creator/Actions-FriendlyWrt'
     steps:
     - name: Get release tag
       id: release_tag
       run: |
-        release_tag="FriendlyWrt-$(date +%Y-%m-%d)"
+        release_tag="FriendlyWrt-$(date +%Y-%m-%d)-${GITHUB_RUN_NUMBER}"
         echo "release_tag=$release_tag" >> $GITHUB_OUTPUT
 
     - name: Create empty release
@@ -31,7 +31,7 @@ jobs:
   build_friendlywrt:
     needs: prepare_release
     runs-on: ubuntu-22.04
-    if: github.event.repository.owner.id == github.event.sender.id
+    if: github.repository == 'ulikika-creator/Actions-FriendlyWrt'
     strategy:
       matrix:
         VERSION: ['25.12']
@@ -184,7 +184,7 @@ jobs:
   build_img:
     needs: [prepare_release,build_friendlywrt]
     runs-on: ubuntu-22.04
-    if: github.event.repository.owner.id == github.event.sender.id
+    if: github.repository == 'ulikika-creator/Actions-FriendlyWrt'
 
     strategy:
       matrix:
@@ -382,7 +382,7 @@ jobs:
   cleanup_intermediate_assets:
     needs: [prepare_release, build_img]
     runs-on: ubuntu-22.04
-    if: github.event.repository.owner.id == github.event.sender.id
+    if: github.repository == 'ulikika-creator/Actions-FriendlyWrt'
     steps:
     - name: Delete intermediate assets from release
       env:
